@@ -204,6 +204,14 @@ input:focus-visible {
     0 0 46px rgba(40, 110, 255, 0.5);
 }
 
+.app.is-gliding .hero-avatar.is-interactive:hover {
+  transform: none;
+}
+
+.app.is-gliding .brand {
+  overflow: visible;
+}
+
 :root.light .hero-avatar {
   box-shadow:
     0 0 0 1px rgba(90, 140, 230, 0.25),

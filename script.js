@@ -158,6 +158,10 @@
   var lightBtn = document.getElementById("theme-light");
   var darkBtn = document.getElementById("theme-dark");
   var heroAvatar = document.querySelector(".hero-avatar");
+  var brandEl = document.getElementById("brand");
+  var brandAvatar = document.querySelector(".brand-avatar");
+  var brandName = document.querySelector(".brand-name");
+  var glideTimer = 0;
   var active = -1;
   var currentQuery = "";
   var currentId = "";
@@ -351,13 +355,67 @@
     app.classList.toggle("is-scrolled", scrolled);
   }
 
+  function resetGlideStyles(el) {
+    if (!el) return;
+    el.style.transition = "";
+    el.style.transform = "";
+    el.style.transformOrigin = "";
+    el.style.willChange = "";
+    el.style.position = "";
+    el.style.zIndex = "";
+  }
+
+  function glideElement(el, firstRect, lastRect, zoom, scaleRatio) {
+    if (!el || !firstRect || !lastRect || !lastRect.width || !lastRect.height) return;
+
+    var dx =
+      (firstRect.left + firstRect.width / 2 - (lastRect.left + lastRect.width / 2)) /
+      zoom;
+    var dy =
+      (firstRect.top + firstRect.height / 2 - (lastRect.top + lastRect.height / 2)) /
+      zoom;
+
+    var useScale = typeof scaleRatio === "number" && isFinite(scaleRatio) && scaleRatio !== 1;
+    var fromTransform =
+      "translate3d(" + dx + "px, " + dy + "px, 0)" +
+      (useScale ? " scale(" + scaleRatio + ")" : "");
+
+    el.style.position = "relative";
+    el.style.zIndex = "20";
+    el.style.willChange = "transform";
+    el.style.transformOrigin = "center center";
+    el.style.transition = "none";
+    el.style.transform = fromTransform;
+    el.getBoundingClientRect();
+
+    el.style.transition = "transform 480ms var(--ease)";
+    el.style.transform = "translate3d(0, 0, 0) scale(1)";
+  }
+
   function setView(view) {
     var prevView = app.dataset.view;
     var movedCenterTop =
       (prevView === "home" && view !== "home") ||
       (prevView !== "home" && view === "home");
-    var shouldGlide = !prefersReduced && movedCenterTop;
-    var firstRect = shouldGlide ? searchWrap.getBoundingClientRect() : null;
+    var shouldGlide = !prefersReduced && movedCenterTop && prevView !== view;
+
+    var firstSearchRect = shouldGlide ? searchWrap.getBoundingClientRect() : null;
+    var firstBrandRect = shouldGlide && brandName ? brandName.getBoundingClientRect() : null;
+    var firstBrandFont =
+      shouldGlide && brandName
+        ? parseFloat(window.getComputedStyle(brandName).fontSize) || 0
+        : 0;
+    var sourceAvatar = prevView === "home" ? heroAvatar : brandAvatar;
+    var firstAvatarRect = shouldGlide && sourceAvatar ? sourceAvatar.getBoundingClientRect() : null;
+
+    if (glideTimer) {
+      window.clearTimeout(glideTimer);
+      glideTimer = 0;
+    }
+    resetGlideStyles(searchWrap);
+    resetGlideStyles(brandName);
+    resetGlideStyles(heroAvatar);
+    resetGlideStyles(brandAvatar);
 
     app.dataset.view = view;
     resultsEl.hidden = view !== "results";
@@ -369,27 +427,38 @@
       playWhoosh();
     }
 
-    if (firstRect) {
-      var lastRect = searchWrap.getBoundingClientRect();
-      var scale = parseFloat(window.getComputedStyle(document.body).zoom) || 1;
-      var dx =
-        (firstRect.left + firstRect.width / 2 - (lastRect.left + lastRect.width / 2)) /
-        scale;
-      var dy = (firstRect.top - lastRect.top) / scale;
+    if (shouldGlide) {
+      var zoom = parseFloat(window.getComputedStyle(document.body).zoom) || 1;
+      var targetAvatar = view === "home" ? heroAvatar : brandAvatar;
+      var lastBrandRect = brandName ? brandName.getBoundingClientRect() : null;
+      var lastBrandFont = brandName
+        ? parseFloat(window.getComputedStyle(brandName).fontSize) || 0
+        : 0;
+      var brandRatio = firstBrandFont && lastBrandFont ? firstBrandFont / lastBrandFont : 1;
 
-      searchWrap.style.transition = "none";
-      searchWrap.style.transform = "translate3d(" + dx + "px, " + dy + "px, 0)";
-      searchWrap.getBoundingClientRect();
+      var lastAvatarRect = targetAvatar ? targetAvatar.getBoundingClientRect() : null;
+      var avatarRatio =
+        firstAvatarRect && lastAvatarRect && lastAvatarRect.width
+          ? firstAvatarRect.width / lastAvatarRect.width
+          : 1;
 
-      searchWrap.style.transition = "transform 480ms var(--ease)";
-      searchWrap.style.transform = "";
+      app.classList.add("is-gliding");
 
-      window.setTimeout(function () {
-        searchWrap.style.transition = "";
+      glideElement(searchWrap, firstSearchRect, searchWrap.getBoundingClientRect(), zoom, 1);
+      glideElement(brandName, firstBrandRect, lastBrandRect, zoom, brandRatio);
+      glideElement(targetAvatar, firstAvatarRect, lastAvatarRect, zoom, avatarRatio);
+
+      glideTimer = window.setTimeout(function () {
+        resetGlideStyles(searchWrap);
+        resetGlideStyles(brandName);
+        resetGlideStyles(heroAvatar);
+        resetGlideStyles(brandAvatar);
+        app.classList.remove("is-gliding");
+        glideTimer = 0;
       }, 520);
     }
   }
-
+  
   function syncClear() {
     clearBtn.hidden = input.value.length === 0;
   }
