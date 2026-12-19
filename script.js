@@ -1014,7 +1014,7 @@ var suggestPointer = null;
     chooseSuggestion(button.getAttribute("data-label"));
   });
 
-  var CLICKABLE_SELECTOR = 'button, a[href], [role="button"], [role="option"]';
+  var CLICKABLE_SELECTOR = 'button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]';
 
   document.addEventListener("click", function (event) {
     if (!event.target || typeof event.target.closest !== "function") return;
@@ -1022,10 +1022,6 @@ var suggestPointer = null;
     if (!clickable) return;
     if (clickable.matches(":disabled, [aria-disabled='true']")) return;
     if (clickable.hasAttribute("data-label") && suggest.contains(clickable)) return;
-    playClick();
-  }, true);
-
-  document.addEventListener("click", function () {
     playClick();
   }, true);
 
