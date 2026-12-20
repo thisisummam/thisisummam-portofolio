@@ -81,7 +81,7 @@
     },
     {
       href: "https://thisisummam.vercel.app/htmltomp4",
-      label: "Converter HTML ke MP4",
+      label: "Pengubah file HTML (animated visualization) ke MP4",
       note: "thisisummam.vercel.app/htmltomp4",
     },
     {
@@ -679,7 +679,7 @@ var CONTACTS = [
       id: "social-rbx",
       category: "Sosial",
       title: "Roblox",
-      description: "roblox.com/users/8646367450/profile",
+      description: "Roblox Account.",
       keywords: ["roblox", "akun", "profile", "profil", "sosial", "social"],
       tags: ["Sosial", "Roblox"],
       template: "social",
@@ -699,7 +699,7 @@ var CONTACTS = [
       id: "contact-email",
       category: "Kontak",
       title: "Email",
-      description: "thisisumam.dev@gmail.com",
+      description: "thisisummam.dev@gmail.com",
       keywords: ["email", "mail", "gmail", "kontak", "contact"],
       tags: ["Kontak", "Email"],
       template: "contact",

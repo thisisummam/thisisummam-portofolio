@@ -2,6 +2,21 @@
 
 Website portofolio statis interaktif bergaya pencarian ("Wikipedia of Khairul Ummam") yang menampilkan biodata, latar belakang pendidikan, keahlian, karya (Roblox, Website, YouTube, Instagram Reels, Public Speaking), pengalaman organisasi & freelance, sertifikat, sosial media, serta kontak dalam satu halaman.
 
+## Preview Website
+
+Homepage
+[./assets/home.avif]
+
+Suggestions Dropdown
+[./assets/suggest.avif]
+
+Results List
+[./assets/results-list.avif]
+
+Result View
+[./assets/result-view.avif]
+
+
 ## Fitur Utama
 
 - **Pencarian & Filter Cepat:** Kolom pencarian dengan dropdown saran otomatis dan chip kategori (`Overall`, `Profil`, `Keahlian`, `Roblox`, `Video`, `Pendidikan`, `Kontak`).
@@ -17,7 +32,7 @@ Website portofolio statis interaktif bergaya pencarian ("Wikipedia of Khairul Um
 Pastikan semua file berada langsung di root folder dengan nama bersih (bukan hasil *Save Page As* berekstensi `.download`):
 
 ```text
-my-portfolio-2/
+thisisummam-portofolio/
 ├── index.html
 ├── style.css
 ├── portfolio.js

@@ -1021,8 +1021,8 @@ a.cert:hover {
   }
 
   .app[data-view="home"] .shell {
-    min-height: calc(100vh / 1.5);
-    min-height: calc(100dvh / 1.5);
+    min-height: calc(100vh / 1.25);
+    min-height: calc(100dvh / 1.25);
   }
 
   .suggest {
