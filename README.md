@@ -5,16 +5,16 @@ Website portofolio statis interaktif bergaya pencarian ("Wikipedia of Khairul Um
 ## Preview Website
 
 ### Homepage
-[./assets/home.avif]
+[./assets/home.jpg]
 
 ### Suggestions Dropdown
-[./assets/suggest.avif]
+[./assets/suggest.jpg]
 
 ### Results List
-[./assets/results-list.avif]
+[./assets/results-list.jpg]
 
 ### Result View
-[./assets/result-view.avif]
+[./assets/result-view.jpg]
 
 ## Fitur Utama
 
