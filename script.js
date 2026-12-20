@@ -158,6 +158,7 @@
   var lightBtn = document.getElementById("theme-light");
   var darkBtn = document.getElementById("theme-dark");
   var heroAvatar = document.querySelector(".hero-avatar");
+  var themeSwitch = document.querySelector(".theme-switch");
   var brandEl = document.getElementById("brand");
   var brandAvatar = document.querySelector(".brand-avatar");
   var brandName = document.querySelector(".brand-name");
@@ -365,34 +366,37 @@
     el.style.zIndex = "";
   }
 
-  function glideElement(el, firstRect, lastRect, zoom, scaleRatio) {
-    if (!el || !firstRect || !lastRect || !lastRect.width || !lastRect.height) return;
+  function glideElement(el, firstRect, lastRect, zoom, scaleRatio, preservePosition) {
+  if (!el || !firstRect || !lastRect || !lastRect.width || !lastRect.height) return;
 
-    var dx =
-      (firstRect.left + firstRect.width / 2 - (lastRect.left + lastRect.width / 2)) /
-      zoom;
-    var dy =
-      (firstRect.top + firstRect.height / 2 - (lastRect.top + lastRect.height / 2)) /
-      zoom;
+  var dx =
+    (firstRect.left + firstRect.width / 2 - (lastRect.left + lastRect.width / 2)) /
+    zoom;
+  var dy =
+    (firstRect.top + firstRect.height / 2 - (lastRect.top + lastRect.height / 2)) /
+    zoom;
 
-    var useScale = typeof scaleRatio === "number" && isFinite(scaleRatio) && scaleRatio !== 1;
-    var fromTransform =
-      "translate3d(" + dx + "px, " + dy + "px, 0)" +
-      (useScale ? " scale(" + scaleRatio + ")" : "");
+  var useScale = typeof scaleRatio === "number" && isFinite(scaleRatio) && scaleRatio !== 1;
+  var fromTransform =
+    "translate3d(" + dx + "px, " + dy + "px, 0)" +
+    (useScale ? " scale(" + scaleRatio + ")" : "");
 
+  if (!preservePosition) {
     el.style.position = "relative";
-    el.style.zIndex = "20";
-    el.style.willChange = "transform";
-    el.style.transformOrigin = "center center";
-    el.style.transition = "none";
-    el.style.transform = fromTransform;
-    el.getBoundingClientRect();
-
-    el.style.transition = "transform 480ms var(--ease)";
-    el.style.transform = "translate3d(0, 0, 0) scale(1)";
   }
+  el.style.zIndex = "20";
+  el.style.willChange = "transform";
+  el.style.transformOrigin = "center center";
+  el.style.transition = "none";
+  el.style.transform = fromTransform;
+  el.getBoundingClientRect();
+
+  el.style.transition = "transform 480ms var(--ease)";
+  el.style.transform = "translate3d(0, 0, 0) scale(1)";
+}
 
   function setView(view) {
+    
     var prevView = app.dataset.view;
     var movedCenterTop =
       (prevView === "home" && view !== "home") ||
@@ -407,12 +411,14 @@
         : 0;
     var sourceAvatar = prevView === "home" ? heroAvatar : brandAvatar;
     var firstAvatarRect = shouldGlide && sourceAvatar ? sourceAvatar.getBoundingClientRect() : null;
+    var firstThemeRect = shouldGlide && themeSwitch ? themeSwitch.getBoundingClientRect() : null;
 
     if (glideTimer) {
       window.clearTimeout(glideTimer);
       glideTimer = 0;
     }
     resetGlideStyles(searchWrap);
+    resetGlideStyles(themeSwitch);
     resetGlideStyles(brandName);
     resetGlideStyles(heroAvatar);
     resetGlideStyles(brandAvatar);
@@ -444,11 +450,20 @@
 
       app.classList.add("is-gliding");
 
+      glideElement(
+  themeSwitch,
+  firstThemeRect,
+  themeSwitch ? themeSwitch.getBoundingClientRect() : null,
+  zoom,
+  1,
+  view === "home"
+);
       glideElement(searchWrap, firstSearchRect, searchWrap.getBoundingClientRect(), zoom, 1);
       glideElement(brandName, firstBrandRect, lastBrandRect, zoom, brandRatio);
       glideElement(targetAvatar, firstAvatarRect, lastAvatarRect, zoom, avatarRatio);
 
       glideTimer = window.setTimeout(function () {
+	resetGlideStyles(themeSwitch);
         resetGlideStyles(searchWrap);
         resetGlideStyles(brandName);
         resetGlideStyles(heroAvatar);
