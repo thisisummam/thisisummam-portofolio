@@ -4,17 +4,17 @@ Website portofolio statis interaktif bergaya pencarian ("Wikipedia of Khairul Um
 
 ## Preview Website
 
-### Homepage
-[./assets/home.jpg]
+<h3>Homepage</h3>
+<img src="./assets/home.jpg" alt="Homepage" width="100%" />
 
-### Suggestions Dropdown
-[./assets/suggest.jpg]
+<h3>Suggestions Dropdown</h3>
+<img src="./assets/suggest.jpg" alt="Suggestions Dropdown" width="100%" />
 
-### Results List
-[./assets/results-list.jpg]
+<h3>Results List</h3>
+<img src="./assets/results-list.jpg" alt="Results List" width="100%" />
 
-### Result View
-[./assets/result-view.jpg]
+<h3>Result View</h3>
+<img src="./assets/result-view.jpg" alt="Result View" width="100%" />
 
 ## Fitur Utama
 
