@@ -945,8 +945,9 @@
     darkBtn.setAttribute("aria-pressed", light ? "false" : "true");
   }
 
-  function setTheme(theme) {
-    var light = theme === "light";
+  var isThemeTransitioning = false;
+
+  function applyTheme(light) {
     document.documentElement.classList.toggle("light", light);
     try {
       root.localStorage.setItem("thisisummam-theme", light ? "light" : "dark");
@@ -954,6 +955,123 @@
       /* storage unavailable */
     }
     syncTheme();
+  }
+
+  function getThemeOrigin(originEl, event) {
+    if (event && event.detail > 0 && (event.clientX || event.clientY)) {
+      return { x: event.clientX, y: event.clientY };
+    }
+    if (originEl && originEl.getBoundingClientRect) {
+      var rect = originEl.getBoundingClientRect();
+      return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      };
+    }
+    return { x: root.innerWidth / 2, y: root.innerHeight / 2 };
+  }
+
+  function spawnThemeWave(x, y, diameter, light) {
+    var wave = document.createElement("div");
+    wave.className = "theme-wave " + (light ? "is-light" : "is-dark");
+    wave.setAttribute("aria-hidden", "true");
+    wave.style.left = x + "px";
+    wave.style.top = y + "px";
+    wave.style.right = "auto";
+    wave.style.bottom = "auto";
+    wave.style.width = diameter + "px";
+    wave.style.height = diameter + "px";
+    document.documentElement.appendChild(wave);
+    void wave.offsetWidth;
+    wave.classList.add("is-running");
+    root.setTimeout(function () {
+      if (wave.parentNode) wave.parentNode.removeChild(wave);
+    }, 900);
+  }
+
+  function setTheme(theme, originEl, event) {
+    var light = theme === "light";
+    var currentlyLight = document.documentElement.classList.contains("light");
+    if (currentlyLight === light) return;
+    if (isThemeTransitioning) return;
+
+    var reduceMotion =
+      root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      applyTheme(light);
+      return;
+    }
+
+    var origin = getThemeOrigin(originEl, event);
+    var vw = root.innerWidth || document.documentElement.clientWidth;
+    var vh = root.innerHeight || document.documentElement.clientHeight;
+    var maxRadius = Math.hypot(
+      Math.max(origin.x, vw - origin.x),
+      Math.max(origin.y, vh - origin.y)
+    );
+    var feather = Math.max(150, Math.min(300, Math.round(maxRadius * 0.24)));
+    var endRadius = Math.ceil(maxRadius + feather);
+
+    var docEl = document.documentElement;
+    docEl.style.setProperty("--theme-x", origin.x + "px");
+    docEl.style.setProperty("--theme-y", origin.y + "px");
+    docEl.style.setProperty("--theme-feather", feather + "px");
+    docEl.style.setProperty("--theme-end-r", endRadius + "px");
+
+    var canViewTransition =
+      typeof document.startViewTransition === "function" &&
+      typeof root.CSS !== "undefined" &&
+      typeof root.CSS.registerProperty === "function";
+
+    if (canViewTransition) {
+      isThemeTransitioning = true;
+      docEl.classList.add("is-theme-switching");
+
+      var transition;
+      try {
+        transition = document.startViewTransition(function () {
+          applyTheme(light);
+        });
+      } catch (err) {
+        docEl.classList.remove("is-theme-switching");
+        isThemeTransitioning = false;
+        applyTheme(light);
+        return;
+      }
+
+      spawnThemeWave(origin.x, origin.y, endRadius * 2.1, light);
+
+      transition.finished.finally(function () {
+        docEl.classList.remove("is-theme-switching");
+        isThemeTransitioning = false;
+      });
+      return;
+    }
+
+    // Fallback: radial gradient veil expanding smoothly from the button
+    isThemeTransitioning = true;
+    var veil = document.createElement("div");
+    veil.className = "theme-fallback-veil " + (light ? "is-light" : "is-dark");
+    veil.setAttribute("aria-hidden", "true");
+    veil.style.left = origin.x + "px";
+    veil.style.top = origin.y + "px";
+    veil.style.right = "auto";
+    veil.style.bottom = "auto";
+    veil.style.width = endRadius * 2.2 + "px";
+    veil.style.height = endRadius * 2.2 + "px";
+    docEl.appendChild(veil);
+    void veil.offsetWidth;
+    veil.classList.add("is-running");
+    spawnThemeWave(origin.x, origin.y, endRadius * 2.1, light);
+
+    root.setTimeout(function () {
+      applyTheme(light);
+    }, 340);
+
+    root.setTimeout(function () {
+      if (veil.parentNode) veil.parentNode.removeChild(veil);
+      isThemeTransitioning = false;
+    }, 760);
   }
 
   function scheduleAge() {
@@ -1142,11 +1260,11 @@ var suggestPointer = null;
     openEntry(button.getAttribute("data-open"), true);
   });
 
-  lightBtn.addEventListener("click", function () {
-    setTheme("light");
+  lightBtn.addEventListener("click", function (event) {
+    setTheme("light", lightBtn, event);
   });
-  darkBtn.addEventListener("click", function () {
-    setTheme("dark");
+  darkBtn.addEventListener("click", function (event) {
+    setTheme("dark", darkBtn, event);
   });
 
   root.addEventListener("popstate", function () {

@@ -981,6 +981,12 @@ a.cert:hover {
   .icon-btn {
     transition: none;
   }
+
+  ::view-transition-new(root),
+  .theme-wave,
+  .theme-fallback-veil {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1033,5 +1039,147 @@ a.cert:hover {
     min-height: 36px;
     padding: 6px 10px;
     font-size: 13.5px;
+  }
+}
+
+/* === Smooth radial gradient theme reveal (from toggle button) === */
+@property --theme-reveal-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root.is-theme-switching *,
+:root.is-theme-switching *::before,
+:root.is-theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--theme-x, 50%) var(--theme-y, 50%),
+    #000 0px,
+    #000 max(0px, calc(var(--theme-reveal-r) - var(--theme-feather, 220px))),
+    rgba(0, 0, 0, 0.55) max(0px, calc(var(--theme-reveal-r) - calc(var(--theme-feather, 220px) * 0.45))),
+    transparent var(--theme-reveal-r)
+  );
+  mask-image: radial-gradient(
+    circle at var(--theme-x, 50%) var(--theme-y, 50%),
+    #000 0px,
+    #000 max(0px, calc(var(--theme-reveal-r) - var(--theme-feather, 220px))),
+    rgba(0, 0, 0, 0.55) max(0px, calc(var(--theme-reveal-r) - calc(var(--theme-feather, 220px) * 0.45))),
+    transparent var(--theme-reveal-r)
+  );
+  animation: theme-reveal-spread 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-reveal-spread {
+  from {
+    --theme-reveal-r: 0px;
+  }
+  to {
+    --theme-reveal-r: var(--theme-end-r, 200vmax);
+  }
+}
+
+/* Soft luminous gradient halo that rides along the wave edge */
+.theme-wave {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.theme-wave.is-light {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(190, 220, 255, 0.14) 52%,
+    rgba(110, 175, 255, 0.32) 72%,
+    rgba(238, 243, 250, 0.45) 84%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.theme-wave.is-dark {
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(26, 78, 216, 0.18) 52%,
+    rgba(42, 106, 223, 0.36) 72%,
+    rgba(7, 20, 44, 0.5) 85%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.theme-wave.is-running {
+  animation: theme-wave-ripple 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-wave-ripple {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  55% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Fallback smooth gradient veil for browsers without View Transitions API */
+.theme-fallback-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform, opacity;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0.96;
+}
+
+.theme-fallback-veil.is-light {
+  background: radial-gradient(circle, #eef3fa 0%, #eef3fa 68%, rgba(238, 243, 250, 0) 100%);
+}
+
+.theme-fallback-veil.is-dark {
+  background: radial-gradient(circle, #000000 0%, #000000 68%, rgba(0, 0, 0, 0) 100%);
+}
+
+.theme-fallback-veil.is-running {
+  animation: theme-fallback-expand 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-fallback-expand {
+  0% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.08);
   }
 }
