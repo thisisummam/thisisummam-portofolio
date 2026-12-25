@@ -114,6 +114,21 @@
       label: "Batik Bujang",
       note: "batikbujang.vercel.app",
     },
+    {
+      href: "https://thisisummam.vercel.app/lonelydrive",
+      label: "thisisummam - Lonely Drive (Final Release)",
+      note: "thisisummam.vercel.app/lonelydrive",
+    },
+    {
+      href: "https://thisisummam.vercel.app/funfacts/",
+      label: "thisisummam - Random Fun Facts",
+      note: "thisisummam.vercel.app/funfacts/",
+    },
+    {
+      href: "https://thisisummam.vercel.app/quotesforyou/",
+      label: "thisisummam - Quotes For You",
+      note: "thisisummam.vercel.app/quotesforyou/",
+    },
   ];
 
   var SPEAKING_LINKS = [
@@ -232,7 +247,7 @@
     { label: "Roblox", href: "https://www.roblox.com/users/8646367450/profile", note: "roblox.com" },
   ];
 
-var CONTACTS = [
+  var CONTACTS = [
     {
       label: "Email",
       href: "mailto:thisisummam.dev@gmail.com",
@@ -449,7 +464,7 @@ var CONTACTS = [
       id: "work-web",
       category: "Hasil Karya",
       title: "Website Development",
-      description: "thisisummam - Treasure Collection. Batik Bujang.",
+      description: "thisisummam - Treasure Collection. Batik Bujang. Lonely Drive. Random Fun Facts. Quotes For You.",
       keywords: ["website", "web", "web development", "vercel", "hasil karya", "situs", "deploy"].concat(prog),
       tags: ["Hasil Karya", "Website"],
       template: "links",
@@ -474,6 +489,36 @@ var CONTACTS = [
       tags: ["Website"],
       template: "links",
       items: [SITES[7]],
+    },
+    {
+      id: "web-lonely-drive",
+      category: "Hasil Karya",
+      title: "thisisummam - Lonely Drive",
+      description: "Pengalaman berkendara visual bergaya low-poly dengan tema dark-mode dan aksen biru elektrik (#2460ed). Status: Final (pengembangan dihentikan per Desember 2026).",
+      keywords: ["website", "web", "vercel", "lonely drive", "drive", "thisisummam", "low-poly", "3d"].concat(prog),
+      tags: ["Website", "Final"],
+      template: "links",
+      items: [SITES[8]],
+    },
+    {
+      id: "web-funfacts",
+      category: "Hasil Karya",
+      title: "thisisummam - Random Fun Facts",
+      description: "Website fakta unik acak interaktif.",
+      keywords: ["website", "web", "vercel", "fun facts", "random fun facts", "fakta unik", "thisisummam"].concat(prog),
+      tags: ["Website"],
+      template: "links",
+      items: [SITES[9]],
+    },
+    {
+      id: "web-quotesforyou",
+      category: "Hasil Karya",
+      title: "thisisummam - Quotes For You",
+      description: "Website kumpulan kutipan (quotes) pilihan.",
+      keywords: ["website", "web", "vercel", "quotes", "quotes for you", "kutipan", "thisisummam"].concat(prog),
+      tags: ["Website"],
+      template: "links",
+      items: [SITES[10]],
     },
     {
       id: "exp-org",
@@ -751,6 +796,9 @@ var CONTACTS = [
     { label: "GitHub", category: "Kontak", keywords: ["github", "git"] },
     { label: "RIMBA", category: "Hasil Karya", keywords: ["rimba", "voice chat"] },
     { label: "Batik Bujang", category: "Hasil Karya", keywords: ["batik", "batik bujang"] },
+    { label: "Lonely Drive", category: "Hasil Karya", keywords: ["lonely drive", "drive", "mobil", "low-poly", "thisisummam"] },
+    { label: "Random Fun Facts", category: "Hasil Karya", keywords: ["fun facts", "random fun facts", "fakta unik", "thisisummam"] },
+    { label: "Quotes For You", category: "Hasil Karya", keywords: ["quotes", "quotes for you", "kutipan", "thisisummam"] },
   ];
 
   root.PORTFOLIO = {

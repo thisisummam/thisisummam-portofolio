@@ -68,7 +68,7 @@ thisisummam-portofolio/
 
 ## Kontak
 
-- GitHub: [github.com/Ummam19](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FUmmam19)
-- Instagram: [@thisisummam](https://www.google.com/search?q=https%3A%2F%2Fwww.instagram.com%2Fthisisummam)
-- YouTube: [@thisisummam](https://www.google.com/search?q=https%3A%2F%2Fwww.youtube.com%2F%40thisisummam)
-- TikTok: [@thisisummam](https://www.google.com/search?q=https%3A%2F%2Fwww.tiktok.com%2F%40thisisummam)
+- GitHub: [github.com/thisisummam](https://github.com/thisisummam)
+- Instagram: [@thisisummam](https://www.instagram.com/thisisummam/)
+- YouTube: [@thisisummam](https://www.youtube.com/@thisisummam)
+- TikTok: [@thisisummam](https://www.tiktok.com/@thisisummam)
