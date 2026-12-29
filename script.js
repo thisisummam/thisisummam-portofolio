@@ -807,38 +807,12 @@
       '<div class="record-list">' +
       (entry.items || [])
         .map(function (item) {
-          var linksHtml = "";
-          if (item.links && item.links.length) {
-            linksHtml =
-              '<div class="link-grid record-links">' +
-              item.links
-                .map(function (link) {
-                  var href = safeHref(link.href);
-                  if (!href) return "";
-                  return (
-                    '<a class="link-card" href="' +
-                    escapeHtml(href) +
-                    '" target="_blank" rel="noopener noreferrer"><span class="format-mark">' +
-                    escapeHtml(markFor(link)) +
-                    '</span><span class="link-copy"><span class="link-label">' +
-                    escapeHtml(link.label) +
-                    '</span><span class="link-note">' +
-                    escapeHtml(link.note || "") +
-                    '</span></span><span class="link-go">' +
-                    ICO.ext +
-                    "</span></a>"
-                  );
-                })
-                .join("") +
-              "</div>";
-          }
           return (
             '<article class="record"><h3 class="record-title">' +
             escapeHtml(item.title) +
             "</h3>" +
             (item.meta ? '<p class="record-meta">' + escapeHtml(item.meta) + "</p>" : "") +
             (item.text ? '<p class="record-text">' + escapeHtml(item.text) + "</p>" : "") +
-            linksHtml +
             "</article>"
           );
         })

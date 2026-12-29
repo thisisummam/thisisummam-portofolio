@@ -22,6 +22,12 @@
   ].map(ytItem);
 
   var REELS = [
+    {
+      href: "https://www.instagram.com/p/DhiWmT-Mjma/",
+      label: "After Movie Milad IT Fest 19",
+      note: "DhiWmT-Mjma",
+    },
+  ].concat([
     "https://www.instagram.com/reel/DgXFh8JhOwq/",
     "https://www.instagram.com/reel/CwE1nZzNqsE/",
     "https://www.instagram.com/reel/C4F5fPOv1Ea/",
@@ -48,7 +54,7 @@
     "https://www.instagram.com/reel/C0B2BfNP36X/",
     "https://www.instagram.com/reel/CzSk44Lv1lt/",
     "https://www.instagram.com/reel/CypHmxQP5Dq/",
-  ].map(reelItem);
+  ].map(reelItem));
 
   var GAMES = [
     {
@@ -188,14 +194,7 @@
     {
       title: "Milad IT Fest 19 - Teknik Informatika Universitas Islam Riau",
       meta: "2026 · Staff PDD",
-      text: "Videografer dan Video Editor dalam memenuhi tanggung jawab sebagai Staff PDD di acara Milad IT Fest 19.",
-      links: [
-        {
-          href: "https://www.instagram.com/p/DhiWmT-Mjma/",
-          label: "After Movie Milad IT Fest 19",
-          note: "Instagram · DhiWmT-Mjma",
-        },
-      ],
+      text: "Videografer dan Video Editor.",
     },
     {
       title: "Informatic Familiarity Day 12 (IFAD 12) - Teknik Informatika Universitas Islam Riau",
@@ -561,8 +560,8 @@
       id: "org-milad",
       category: "Pengalaman",
       title: "Milad IT Fest 19",
-      description: "2026. Staff PDD. Videographer dan Video Editor — After Movie Milad IT Fest 19.",
-      keywords: ["organisasi", "organization", "milad", "it fest", "it fest 19", "after movie", "pdd", "videographer", "video editor", "2026", "kepanitiaan", "instagram"].concat(videoWords),
+      description: "2026. Staff PDD. Videographer and Video Editor.",
+      keywords: ["organisasi", "organization", "milad", "it fest", "pdd", "videographer", "video editor", "2026", "kepanitiaan"].concat(videoWords),
       tags: ["Organisasi", "Video"],
       template: "records",
       items: [ORGS[2]],
@@ -806,7 +805,6 @@
     { label: "Lonely Drive", category: "Hasil Karya", keywords: ["lonely drive", "drive", "mobil", "low-poly", "thisisummam"] },
     { label: "Random Fun Facts", category: "Hasil Karya", keywords: ["fun facts", "random fun facts", "fakta unik", "thisisummam"] },
     { label: "Quotes For You", category: "Hasil Karya", keywords: ["quotes", "quotes for you", "kutipan", "thisisummam"] },
-    { label: "After Movie Milad IT Fest 19", category: "Pengalaman", keywords: ["after movie", "milad", "it fest", "it fest 19", "pdd", "video", "instagram"] },
   ];
 
   root.PORTFOLIO = {
